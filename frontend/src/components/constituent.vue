@@ -7,6 +7,11 @@
             {{ item.code }}
           </a>
         </template>
+        <template v-slot:item.name='{ item }'>
+          <a :href="widgetLink(item.code)" target='_blank'>
+            {{ item.name }}
+          </a>
+        </template>
         <template v-slot:item.time='{ item }'>
           {{ new Date(item.time * 1000).toLocaleDateString() }}
         </template>
@@ -41,6 +46,8 @@ export default
   methods:
     link: (code) ->
       "#/quote/hk/#{code}"
+    widgetLink: (code) ->
+      "#/widget/ohlcChart/hk/#{code}"
   mounted: ->
     (await ws)
       .constituent()

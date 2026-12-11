@@ -18,6 +18,7 @@ import chart from './chart'
 import option from './option'
 import orderBook from './orderBook'
 import {parse} from 'cookie'
+api = require('../plugins/api').default
 
 export default
   components:
@@ -26,6 +27,8 @@ export default
     option: option
     orderBook: orderBook
   data: ->
+    code: @$route.params.code
+    name: null
     # array of [code, strikeDate, minPrice, maxPrice]
     codes: [
       ['800000', null, null, null]
@@ -36,6 +39,7 @@ export default
   beforeMount: ->
     if @routeMode
       @codes = @codeList()
+      await @setTitle()
       return
     cookie = parse document.cookie
     if 'codes' of cookie
@@ -54,6 +58,14 @@ export default
         [code, null, null, null, '5', market] # 3: code 5 min
         [code, null, null, null, '1d', market] # 4: code 1 day
       ]
+    setTitle: ->
+      {market, code} = @$route.params
+      @code = code
+      @name = if market == 'hk'
+        await api.getName {@market, @code}
+      else
+        @code
+      document.title = "#{@code} #{@name}"
   watch:
     codes:
       handler: (newCodes, oldCodes) -> 
