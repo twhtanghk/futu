@@ -29,6 +29,7 @@ const vuetify = createVuetify({
 })
 const routes = [
   {path: '/', redirect: '/widget/ohlcChart'},
+  {path: '/widget/:view/:market/:code', component: widget},
   {path: '/widget/:view', component: widget},
   {path: '/position', component: position},
   {path: '/trade/:market/:code', component: trade},

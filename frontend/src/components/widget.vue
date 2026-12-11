@@ -34,12 +34,30 @@ export default
       ['00700', null, null, null]
     ]
   beforeMount: ->
+    if @routeMode
+      @codes = @codeList()
+      return
     cookie = parse document.cookie
     if 'codes' of cookie
       @codes = JSON.parse cookie.codes
+  computed:
+    # /widget/ohlcChart/:market/:code shows a fixed comparison layout
+    routeMode: ->
+      @$route.params.view == 'ohlcChart' and @$route.params.code?
+  methods:
+    # [code, strikeDate, minPrice, maxPrice, freq, market]
+    codeList: ->
+      {market, code} = @$route.params
+      [
+        ['800000', null, null, null, '5', 'hk'] # 1: HSI
+        [code, null, null, null, '1h', market] # 2: code 1 hour
+        [code, null, null, null, '5', market] # 3: code 5 min
+        [code, null, null, null, '1d', market] # 4: code 1 day
+      ]
   watch:
     codes:
       handler: (newCodes, oldCodes) -> 
+        return if @routeMode
         document.cookie = "codes=#{JSON.stringify newCodes}"
       deep: true
 </script>

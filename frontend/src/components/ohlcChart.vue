@@ -121,7 +121,7 @@ export default
     selectedStrategy: ['meanReversion']
     currStrategy: 'levels'
     strategyList: ['levels', 'gridRange', 'gridTrend', 'meanReversion', 'levelVol', 'priceVol', 'pinBar', 'insideBar', 'volUp']
-    market: @$route.params.market || 'hk'
+    market: @initCode?[5] || @$route.params.market || 'hk'
     chart: null
     series:
       candle: null
@@ -130,7 +130,7 @@ export default
       volume: null
     code: @initCode?[0] || @$route.params.code
     name: null
-    freq: '5'
+    freq: @initCode?[4] || '5'
     intervalList: _.map Futu.klTypeMap, (v, k) -> k
     subscription: null
     lastOpts: null
